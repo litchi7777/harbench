@@ -27,9 +27,11 @@ RUN apt-get update && \
 COPY requirements.txt /workspace/
 
 # Install Python dependencies
-# Use nightly build for Blackwell (sm_120) GPU support
+# Pin a stable cu128 build (Blackwell sm_120 is supported since torch 2.7).
+# Do not use nightly: nightly wheels are rotated daily, so the build breaks
+# whenever torch/torchvision nightlies drift out of sync.
 RUN pip install --upgrade pip && \
-    pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128 && \
+    pip install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cu128 && \
     pip install -r requirements.txt
 
 # Copy the artifact source code
