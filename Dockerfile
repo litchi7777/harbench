@@ -31,7 +31,7 @@ COPY requirements.txt /workspace/
 # Do not use nightly: nightly wheels are rotated daily, so the build breaks
 # whenever torch/torchvision nightlies drift out of sync.
 RUN pip install --upgrade pip && \
-    pip install torch==2.10.0 torchvision==0.25.0 torchaudio==2.10.0 --index-url https://download.pytorch.org/whl/cu128 && \
+    pip install torch==2.11.0 torchvision==0.26.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128 && \
     pip install -r requirements.txt
 
 # Copy the artifact source code

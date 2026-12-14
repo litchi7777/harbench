@@ -6,9 +6,12 @@ A comprehensive benchmark for evaluating foundation models in sensor-based Human
 
 ## Requirements
 
-- Python 3.8+
-- PyTorch 1.12+
-- CUDA 11.x (recommended)
+- Python 3.10 (3.9–3.11; `numpy==1.25.2` has no wheels for Python 3.12+)
+- PyTorch 2.11.0 (CUDA 12.8 build)
+- CUDA 12.8 (supports Blackwell / sm_120)
+
+All package versions are pinned in the `Dockerfile` and `requirements.txt` so that
+results are reproducible. The Docker setup below is the recommended way to reproduce the benchmark.
 
 ## Quick Start (Docker)
 
@@ -30,12 +33,12 @@ python run_benchmark.py --model mtl --eval all
 ## Quick Start (Local)
 
 ```bash
-# Create virtual environment
-python -m venv .env
+# Create virtual environment (Python 3.10 recommended)
+python3.10 -m venv .env
 source .env/bin/activate
 
-# Install dependencies
-pip install torch torchvision torchaudio
+# Install dependencies (same versions as the Docker image)
+pip install torch==2.11.0 torchvision==0.26.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 
 # Preprocess all 18 fine-tuning datasets
